@@ -1,0 +1,123 @@
+{
+  "synthetic": true,
+  "jiraBaseUrl": "https://jira.example.test",
+  "storyPointsField": "customfield_10016",
+  "sprint": {
+    "id": 202,
+    "boardId": 42,
+    "name": "Sample Sprint 12",
+    "goal": "Complete the sample onboarding flow and resolve priority defects.",
+    "state": "active",
+    "startDate": "2026-12-28T09:00:00.000Z",
+    "endDate": "2027-01-11T09:00:00.000Z",
+    "completeDate": null
+  },
+  "pagination": {
+    "startAt": 0,
+    "maxResults": 100,
+    "total": 6,
+    "isLast": true
+  },
+  "issues": [
+    {
+      "key": "SAMPLE_PROJECT-101",
+      "fields": {
+        "summary": "Implement onboarding form validation",
+        "issuetype": { "name": "Story" },
+        "status": {
+          "name": "Done",
+          "statusCategory": { "key": "done" }
+        },
+        "project": { "key": "SAMPLE_PROJECT" },
+        "customfield_10016": 5,
+        "sprint": { "id": 202 }
+      }
+    },
+    {
+      "key": "SAMPLE_PROJECT-102",
+      "fields": {
+        "summary": "Add confirmation message after signup",
+        "issuetype": { "name": "Story" },
+        "status": {
+          "name": "Done",
+          "statusCategory": { "key": "done" }
+        },
+        "project": { "key": "SAMPLE_PROJECT" },
+        "customfield_10016": 3,
+        "sprint": { "id": 202 }
+      }
+    },
+    {
+      "key": "SAMPLE_PROJECT-103",
+      "fields": {
+        "summary": "Fix validation error on alternate email address",
+        "issuetype": { "name": "Bug" },
+        "status": {
+          "name": "In Progress",
+          "statusCategory": { "key": "indeterminate" }
+        },
+        "project": { "key": "SAMPLE_PROJECT" },
+        "customfield_10016": 2,
+        "sprint": { "id": 202 }
+      }
+    },
+    {
+      "key": "SAMPLE_PROJECT-104",
+      "fields": {
+        "summary": "Add onboarding progress indicator",
+        "issuetype": { "name": "Story" },
+        "status": {
+          "name": "To Do",
+          "statusCategory": { "key": "new" }
+        },
+        "project": { "key": "SAMPLE_PROJECT" },
+        "customfield_10016": 8,
+        "sprint": { "id": 202 }
+      }
+    },
+    {
+      "key": "SAMPLE_PROJECT-105",
+      "fields": {
+        "summary": "Investigate intermittent signup timeout",
+        "issuetype": { "name": "Bug" },
+        "status": {
+          "name": "In Progress",
+          "statusCategory": { "key": "indeterminate" }
+        },
+        "project": { "key": "SAMPLE_PROJECT" },
+        "customfield_10016": null,
+        "sprint": { "id": 202 }
+      }
+    },
+    {
+      "key": "SAMPLE_PROJECT-106",
+      "fields": {
+        "summary": "Update internal team documentation",
+        "issuetype": { "name": "Task" },
+        "status": {
+          "name": "Done",
+          "statusCategory": { "key": "done" }
+        },
+        "project": { "key": "SAMPLE_PROJECT" },
+        "customfield_10016": 13,
+        "sprint": { "id": 202 }
+      }
+    }
+  ],
+  "sprintReport": {
+    "source": "Synthetic Jira sprint report fixture",
+    "addedAfterStart": [
+      { "issueKey": "SAMPLE_PROJECT-103", "storyPoints": 2 },
+      { "issueKey": "SAMPLE_PROJECT-104", "storyPoints": 8 }
+    ],
+    "removedAfterStart": [
+      { "issueKey": "SAMPLE_PROJECT-107", "storyPoints": 3 }
+    ],
+    "burndown": [
+      { "date": "2026-12-28", "remainingStoryPoints": 11 },
+      { "date": "2026-12-29", "remainingStoryPoints": 6 },
+      { "date": "2026-12-30", "remainingStoryPoints": 16 },
+      { "date": "2026-12-31", "remainingStoryPoints": 10 }
+    ]
+  }
+}
