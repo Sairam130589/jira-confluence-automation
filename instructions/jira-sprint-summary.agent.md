@@ -23,7 +23,9 @@ Consume the API response as JSON with sprint metadata and an `issues` array. Eac
 
 ## Output format
 
-Return Markdown with the sprint name and date range, followed by one summary table with one row for the selected sprint. Use ISO dates (`YYYY-MM-DD`) when dates are available.
+Create a Markdown report file in the workspace root; do not return the report only inline. Name it `jira-sprint-summary-<sprintId>.md`, using the selected sprint's ID. If that file already exists, choose a unique filename rather than overwriting it. After creating the file, give a concise confirmation with a link to it.
+
+In the file, include the sprint name and date range, followed by one summary table with one row for the selected sprint. Use ISO dates (`YYYY-MM-DD`) when dates are available.
 
 | Sprint | Goal | Issues (total / done / remaining) | Story Points (total / done / remaining) | Unestimated | By status | Added after start | Removed after start |
 |---|---|---:|---:|---:|---|---:|---:|
