@@ -11,7 +11,7 @@ Routing labels: **MCP** marks Jira-facing tasks that the available Jira MCP serv
 - [x] Load Jira settings from local environment configuration and validate required values. — custom skill
 - [x] Support configured Bearer/PAT and Basic authentication without embedding credentials in source. — custom skill
 - [x] Default the project key and Stories/Bugs JQL while allowing instance-specific board and JQL configuration. — custom skill
-- [ ] Confirm the target Jira Data Center base URL, board ID, final JQL, and permitted token/authentication type with the Jira administrator. — MCP
+- [ ] Confirm the target Jira Data Center base URL, board ID, final JQL, and permitted token/authentication type with the Jira administrator. — MCP — GitHub issue #1
 - [ ] Populate the local configuration from the administrator-approved settings; keep actual credentials out of tracked files, logs, and reports. — custom skill
 - [ ] Verify the configured account has only the required read access to the board, selected project, issues, and issue history. — MCP
 - [ ] Run a setup smoke check against the target instance and resolve connectivity, authorization, or JQL errors before report-generation validation. *(Depends on the preceding configuration and access tasks.)* — custom skill
