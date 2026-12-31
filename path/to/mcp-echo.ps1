@@ -41,6 +41,7 @@ $multiplyToolDescription = @{
         additionalProperties = $false
     }
 }
+$availableTools = @($toolDescription, $multiplyToolDescription)
 
 function Send-JsonRpcMessage {
     param([hashtable]$Message)
@@ -140,7 +141,7 @@ while ($null -ne ($line = [Console]::In.ReadLine())) {
                     jsonrpc = '2.0'
                     id = $requestId
                     result = @{
-                        tools = @($toolDescription, $multiplyToolDescription)
+                        tools = $availableTools
                     }
                 }
             }
