@@ -26,7 +26,7 @@ Priority is **MVP-first**. Tasks marked `[x]` are already implemented in the cur
 - [x] Validate required workbook sheets, headers, row values, dates, and enumerated fields with actionable errors.
 - [x] Keep story points, capacity, budget, and unsupported baselines/forecasts out of progress claims.
 - [x] Generate a predictable project-key/report-date filename and refuse to overwrite an existing report.
-- [ ] Review RAG edge cases against the agreed policy, including a material issue needing attention, an explicit critical-path blocker, and a missed major target; adjust rules if current inputs do not express those cases reliably.
+- [x] Review RAG edge cases against the agreed policy, including a material issue needing attention, an explicit critical-path blocker, and a missed major target; ignore resolved attention items so they do not escalate overall RAG.
 - [ ] Review generated slide content with representative full and sparse workbooks; preserve concise stakeholder language and ensure long content remains readable without clipping or excessive issue detail.
 - [ ] Verify that missing data is presented distinctly from a real zero and that optional empty sections are omitted or explicitly described without inventing content.
 
@@ -48,14 +48,14 @@ Priority is **MVP-first**. Tasks marked `[x]` are already implemented in the cur
 - [x] Cover insufficient RAG evidence, milestone slip thresholds, overall unknown status, and explicit critical-path escalation.
 - [x] Cover board/project/type/JQL scoping in the Jira query.
 - [x] Cover invalid workbook enum values and successful deck generation with no-overwrite behavior.
-- [ ] Add boundary tests for Monday and non-Monday runs, timezone date rollover, and inclusion/exclusion at both reporting-window boundaries.
-- [ ] Add focused RAG tests for Green evidence, a material issue, a blocker that is not critical-path, a missed major target, and inactive/resolved blockers.
+- [x] Add boundary tests for Monday and non-Monday runs, timezone date rollover, and inclusion/exclusion at both reporting-window boundaries.
+- [x] Add focused RAG tests for Green evidence, a material issue, a blocker that is not critical-path, a missed major target, and inactive/resolved blockers.
 - [ ] Test Jira pagination, malformed responses, HTTP/auth failures, and request exceptions; assert errors are actionable and do not include token values.
 - [ ] Test workbook missing-sheet/header errors, invalid dates, required-cell errors, blank optional cells, and valid `Yes`/`No` normalization.
-- [ ] Test that Jira issues lacking completion dates are not reported as lookback accomplishments and that only due dates within the plan window are included.
+- [x] Test that Jira issues lacking completion dates are not reported as lookback accomplishments and that only due dates within the plan window are included.
 - [ ] Test empty Jira results separately from unavailable Jira data, and verify neither is misrepresented as the other.
 - [ ] Test PowerPoint write failures and output-path collisions for clear errors without overwriting existing files.
-- [ ] Run the focused test suite and lint checks after implementation changes; resolve regressions before release.
+- [x] Run the focused test suite and lint checks after implementation changes; resolve regressions before release.
 
 ## Documentation
 

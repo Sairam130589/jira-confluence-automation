@@ -1,0 +1,5 @@
+openpyxl>=3.1,<4
+python-dotenv>=1.0,<2
+python-pptx>=1.0,<2
+requests>=2.32,<3
+tzdata>=2025.1,<2027
