@@ -43,3 +43,10 @@ are written to the project root as
 `<PROJECT_KEY>_stakeholder_status_<YYYY-MM-DD>.pptx`. Existing output files
 are never overwritten; move the prior report before retrying the same report
 date.
+
+## Calculate sprint velocity
+
+Run `python tools\sprint_velocity.py 12` to calculate the completed Story and
+Bug story points for Sprint 12 from `jira_sprint_sample.json`. Pass
+`--data path\to\sprint.json` to use another Jira sprint JSON export. The input
+must identify its sprint number and Story Points field.
