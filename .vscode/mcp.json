@@ -8,6 +8,10 @@
     "mcp.epam.com/jira": {
       "type": "http",
       "url": "https://mcp.epam.com/mcp/jira"
-    }
+    },
+    "github": { 
+      "type": "http", 
+      "url": "https://api.githubcopilot.com/mcp/"
+    }  
   }  
 }  
