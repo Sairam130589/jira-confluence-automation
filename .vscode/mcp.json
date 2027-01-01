@@ -5,6 +5,16 @@
       "command": "powershell", 
       "args": ["-ExecutionPolicy", "Bypass", "-File", "./path/to/mcp-echo.ps1"]
     },
+    "chrome-devtools": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "chrome-devtools-mcp@latest",
+        "--executablePath",
+        "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+      ]
+    },
     "mcp.epam.com/jira": {
       "type": "http",
       "url": "https://mcp.epam.com/mcp/jira"
