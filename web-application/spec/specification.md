@@ -14,6 +14,8 @@ Provide an internal web application with two capabilities:
 
 The application uses the project technology standards in [constitution.md](./constitution.md). The source documents' Forge gadget and standalone Windows command-line delivery models are replaced by this web application; their user-facing functional requirements are retained where applicable. Jira Cloud requirements are superseded by the user's selection of Jira Data Center. Confluence workflows are not included because neither source document defines them.
 
+Users download the Excel template, upload a completed `.xlsx` workbook, generate a report on demand, and download the resulting `.pptx`. The application does not provide a Forge gadget or local command-line/file-system workflow.
+
 ## User Scenarios & Testing
 
 ### User Story 1 - Inspect sprint progress (Priority: P1)
@@ -86,7 +88,7 @@ As a user, I want clear feedback when Jira data is unavailable or I lack permiss
 - **FR-001**: The application MUST authenticate each user to Jira Data Center as that individual user and MUST respect the user's Jira permissions for all dashboard and report data.
 - **FR-002**: The application MUST NOT use a shared Jira account to bypass an individual user's access, and MUST NOT expose credentials in client code, generated reports, logs, or user-facing errors.
 - **FR-003**: The application MUST support configuration of the Jira Data Center base URL, project key, Scrum board, and report JQL. The initial project key is `SAMPLE_PROJECT`; the Jira base URL and board are deployment-specific.
-- **FR-004**: The application MUST scope sprint and report issue data to the selected board's saved filter and applicable configured JQL. If multiple boards are available, the user MUST be able to select the board that defines the sprint list.
+- **FR-004**: The dashboard MUST scope issues to the intersection of the selected board's saved filter, selected sprint, configured project, and Stories/Bugs; it MUST NOT apply the report JQL. The report MUST scope issues to the intersection of the selected board's saved filter, configured report JQL, configured project, and Stories/Bugs. If multiple boards are available, the user MUST be able to select the board that defines the sprint list. This scope is a provisional MVP assumption to confirm in Phase 0.
 - **FR-005**: Jira access MUST be limited to the permissions needed to read the selected project, board, issues, and relevant issue history. The application MUST NOT modify Jira issues or sprint data.
 
 #### Sprint dashboard
@@ -96,8 +98,8 @@ As a user, I want clear feedback when Jira data is unavailable or I lack permiss
 - **FR-008**: The dashboard MUST show the sprint goal, issue counts by Jira status, completed versus remaining story points, and a count or flag for issues without estimates.
 - **FR-009**: The dashboard MUST use the Jira Story Points field for both Stories and Bugs. Issues without an estimate MUST remain in issue counts, be visibly flagged, and be excluded from story-point totals.
 - **FR-010**: An issue MUST be treated as completed when its Jira status belongs to the standard Done status category. Other in-scope issues MUST be treated as remaining for the story-point summary.
-- **FR-011**: The dashboard MUST show a burndown chart for the selected sprint using authoritative Jira sprint history or report data. If sufficient history is unavailable, it MUST clearly identify the chart as unavailable rather than fabricate a trend.
-- **FR-012**: The dashboard MUST show work added to and removed from the sprint after it began, based on Jira sprint membership history. If the history cannot establish these changes, the data MUST be identified as unavailable rather than reported as zero.
+- **FR-011**: When authoritative Jira history or report data is available, the dashboard MUST show a burndown chart for the selected sprint. If the required history is unavailable, the chart MAY be omitted with a concise “History unavailable” indication; the application MUST NOT fabricate a trend or report unavailable data as zero.
+- **FR-012**: When authoritative Jira sprint-membership history is available, the dashboard MUST show work added to and removed from the sprint after it began. If the required history is unavailable, these metrics MAY be omitted with a concise “History unavailable” indication; the application MUST NOT fabricate changes or report unavailable data as zero.
 - **FR-013**: Summary information MUST provide a way to drill down to the relevant Jira issues and MUST link to those issues in Jira.
 - **FR-014**: Dashboard data MUST refresh when the dashboard is opened and when the user manually requests a refresh. The application MUST NOT automatically poll Jira for updates.
 - **FR-015**: The default dashboard view MUST be concise, with issue-level details available through drill-down. The layout MUST be responsive, use accessible contrast, and require no unapproved special branding.
@@ -125,8 +127,7 @@ As a user, I want clear feedback when Jira data is unavailable or I lack permiss
   6. Plans for the next two weeks.
   7. Risks, issues, and blockers with supplied impact, owner, mitigation/next action, and stakeholder-attention information.
   8. Decisions and stakeholder asks with supplied requested party and needed-by date.
-- **FR-026**: The report MUST be offered as a `.pptx` download for Delivery Manager review. It MUST NOT be automatically sent to stakeholders. Its filename MUST identify the project key and report date; the exact naming and duplicate-generation behavior remain open decisions.
-- **FR-027**: The application MUST NOT overwrite or replace an existing report silently. Handling duplicate-generation requests is an open decision.
+- **FR-026**: Each report MUST be generated transiently and offered as a `.pptx` download for Delivery Manager review. It MUST NOT be automatically sent to stakeholders or retained by the application. Its filename MUST identify the project key and report date. Each generation MUST return a new download; local filename collision behavior is handled by the user's browser or device.
 
 #### Workbook template and validation
 
@@ -137,7 +138,7 @@ As a user, I want clear feedback when Jira data is unavailable or I lack permiss
   - **Risks and Issues**: `Type`, `Description`, `Impact`, `Owner`, `Mitigation or Next Action`, `Status`, `Stakeholder Attention`, `Needed By`
   - **Blockers and Asks**: `Blocker`, `Impact`, `Help or Decision Needed`, `Requested From`, `Needed By`, `Status`
   - **Decisions**: `Decision Needed or Made`, `Context`, `Owner`, `Needed By`, `Status`
-- **FR-029**: The application MUST validate the uploaded `.xlsx` workbook, required sheets, headers, and row values, and MUST clearly identify workbook, sheet, column, and invalid-row errors.
+- **FR-029**: The application MUST validate the uploaded `.xlsx` workbook, required sheets, headers, and row values, and MUST clearly identify workbook, sheet, column, and invalid-row errors. The provisional MVP upload limit is 10 MB; the final limit must be confirmed in Phase 0.
 - **FR-030**: `Risks and Issues.Type` MUST accept `Risk` or `Issue`; `Stakeholder Attention` MUST accept `Yes` or `No`. Dates MUST be valid dates in the supplied workbook. Optional cells MAY be blank.
 - **FR-031**: The application MUST NOT silently drop malformed workbook content. It MUST block report generation when required workbook structure is invalid or when invalid values prevent correct report generation.
 - **FR-032**: Empty optional sections MUST be omitted or clearly marked as having no items supplied; the application MUST NOT fabricate accomplishments, plans, risks, decisions, milestone dates, or stakeholder asks.
@@ -146,7 +147,7 @@ As a user, I want clear feedback when Jira data is unavailable or I lack permiss
 
 - **FR-033**: The application MUST report actionable errors for invalid configuration, failed or unauthorized Jira requests, unavailable Jira history, malformed workbook data, and PowerPoint generation or download failures.
 - **FR-034**: The application MUST distinguish unavailable data from zero values and empty results in both dashboard and report experiences.
-- **FR-035**: The application MUST keep Jira credentials and report data out of client bundles, logs, and unrelated users' views. Any retention of uploaded workbooks, Jira data, or generated reports MUST follow an explicitly approved retention policy.
+- **FR-035**: The application MUST keep Jira credentials and report data out of client bundles and logs, and MUST enforce per-user access to report data. It MUST NOT persist Jira issue payloads, uploaded workbooks, or generated reports. PostgreSQL MAY retain application configuration, role/identity mappings, and minimal audit metadata. The provisional audit-metadata retention period is 90 days and must be confirmed before implementation; audit records MUST NOT contain credentials or issue payloads.
 
 ### Key Entities
 
@@ -175,6 +176,9 @@ As a user, I want clear feedback when Jira data is unavailable or I lack permiss
 - The web application's technology stack is React 18 with Vite, Node.js with Express, and PostgreSQL 18 via Docker, as established by [constitution.md](./constitution.md).
 - Jira Data Center and individual user authentication are authoritative for this specification. The Jira Cloud / Atlassian Forge deployment in `requirements.md` and the shared local-token/Windows CLI delivery assumptions in `project_spec.md` are not implementation targets.
 - Jira access for both capabilities is read-only. Report generation combines Jira data with an uploaded workbook; report distribution remains a manual user action.
+- Users download the `.xlsx` template and upload a completed workbook; report files are generated transiently and downloaded. Forge, local CLI execution, and server/project-root output are out of scope.
+- The dashboard and report issue scopes in FR-004 are the provisional MVP query rules; confirm them in Phase 0.
+- A 10 MB `.xlsx` upload limit and 90-day retention for minimal audit metadata are provisional assumptions pending Phase 0 confirmation.
 - The initial project key is `SAMPLE_PROJECT`; the Jira base URL, board, and final JQL must be configured for the deployment.
 - Confluence is excluded until a separate, approved specification defines its workflows.
 
@@ -184,7 +188,5 @@ These decisions are required before implementation of the affected behavior:
 
 1. Which Jira Data Center authentication mechanism can provide each user's identity and permissions, and how will the application authenticate its own users?
 2. Is board and JQL configuration shared for all users, configurable per user, or managed by an application administrator?
-3. Which Jira Data Center endpoint or history source provides reliable daily burndown values and sprint additions/removals for the deployed version?
-4. What should happen when a user generates a report more than once for the same project and report date, and what exact filename convention should be used?
-5. Should uploaded workbooks, Jira-derived data, or generated decks be retained by the application? If so, for how long and who can access them?
-6. What upload-size and file-format limits should apply to Excel workbooks?
+3. Which Jira Data Center endpoint or history source provides reliable completion dates and, when available, burndown and sprint-membership history for the deployed version?
+4. Confirm whether the provisional 10 MB `.xlsx` upload limit and 90-day retention period for minimal audit metadata meet deployment requirements.
